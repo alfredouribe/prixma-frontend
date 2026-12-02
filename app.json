@@ -22,6 +22,11 @@
         "foregroundImage": "./assets/prixma_resources/png/appiconWhite.png",
         "backgroundColor": "#9b5dff"
       },
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyAWC0xwzExGF1t80zQPw4hUiziHwwYx0nY"
+        }
+      },
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "android.permission.ACCESS_COARSE_LOCATION",
@@ -69,6 +74,15 @@
           "url": "https://sentry.io/",
           "project": "react-native",
           "organization": "prixma"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableProguardInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          }
         }
       ]
     ],

@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
+import * as Sentry from '@sentry/react-native';
 import Slider from '@react-native-community/slider';
 import MapView, { Circle, Marker, PROVIDER_DEFAULT } from 'react-native-maps';
 import { colors, radius, spacing, surfaces, text, typography } from '../../../lib/theme';
@@ -51,7 +52,8 @@ export function GeoBlockMap({ visible, isSaving = false, onSave, onClose }: GeoB
         if (!cancelled) {
           setCoords({ latitude: position.coords.latitude, longitude: position.coords.longitude });
         }
-      } catch {
+      } catch (err) {
+        Sentry.captureException(err, { tags: { feature: 'geo_block_location' } });
         if (!cancelled) setLocationError(true);
       } finally {
         if (!cancelled) setIsLocating(false);

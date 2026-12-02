@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
+import * as Sentry from '@sentry/react-native';
 import { reverseGeocode, searchPlace, type NominatimPlace } from '../../../lib/nominatim';
 import { getCurrentPositionWithTimeout } from '../../../lib/getCurrentPosition';
 import { colors, radius, spacing, surfaces, text, typography } from '../../../lib/theme';
@@ -97,7 +98,8 @@ export function CityPicker({ value, latitude, longitude, onChange }: CityPickerP
         return;
       }
       selectPlace(place);
-    } catch {
+    } catch (err) {
+      Sentry.captureException(err, { tags: { feature: 'city_picker_location' } });
       setLocationError(LOCATION_ERROR_COPY);
     } finally {
       setIsLocating(false);

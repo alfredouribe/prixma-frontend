@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor } from '@testing-library/react-native';
 import * as Location from 'expo-location';
+import * as Sentry from '@sentry/react-native';
 import { GeoBlockMap } from '../GeoBlockMap';
 
 jest.mock('expo-location');
@@ -49,6 +50,10 @@ describe('GeoBlockMap', () => {
     });
 
     await waitFor(() => expect(screen.getByText('No se pudo obtener tu ubicación.')).toBeTruthy());
+    expect(Sentry.captureException).toHaveBeenCalledWith(
+      expect.anything(),
+      { tags: { feature: 'geo_block_location' } },
+    );
 
     jest.useRealTimers();
   });

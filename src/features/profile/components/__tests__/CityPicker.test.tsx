@@ -3,6 +3,7 @@ import { act, render, screen, fireEvent, waitFor } from '@testing-library/react-
 import { CityPicker } from '../CityPicker';
 import { searchPlace, reverseGeocode } from '../../../../lib/nominatim';
 import * as Location from 'expo-location';
+import * as Sentry from '@sentry/react-native';
 
 jest.mock('../../../../lib/nominatim');
 jest.mock('expo-location');
@@ -149,6 +150,10 @@ describe('CityPicker', () => {
 
     await waitFor(() => expect(screen.getByText('No se pudo obtener tu ubicación.')).toBeTruthy());
     expect(onChangeSpy).not.toHaveBeenCalled();
+    expect(Sentry.captureException).toHaveBeenCalledWith(
+      expect.anything(),
+      { tags: { feature: 'city_picker_location' } },
+    );
 
     jest.useRealTimers();
   });
