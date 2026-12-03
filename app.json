@@ -87,6 +87,12 @@
             "deploymentTarget": "15.1"
           }
         }
+      ],
+      [
+        "./plugins/withIosPodResourceBundleDeploymentTarget",
+        {
+          "deploymentTarget": "15.1"
+        }
       ]
     ],
     "experiments": {
