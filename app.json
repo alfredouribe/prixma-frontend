@@ -14,7 +14,15 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "UIApplicationSceneManifest": {
-          "UIApplicationSupportsMultipleScenes": false
+          "UIApplicationSupportsMultipleScenes": false,
+          "UISceneConfigurations": {
+            "UIWindowSceneSessionRoleApplication": [
+              {
+                "UISceneConfigurationName": "Default Configuration",
+                "UISceneDelegateClassName": "$(PRODUCT_MODULE_NAME).SceneDelegate"
+              }
+            ]
+          }
         }
       }
     },
@@ -76,7 +84,10 @@
         {
           "url": "https://sentry.io/",
           "project": "react-native",
-          "organization": "prixma"
+          "organization": "prixma",
+          "options": {
+            "dsn": "https://81151fdd14e0292e3dce36bf1515b7bd@o4512156526379008.ingest.us.sentry.io/4512156544270336"
+          }
         }
       ],
       [
@@ -96,7 +107,9 @@
         {
           "deploymentTarget": "15.1"
         }
-      ]
+      ],
+      "./plugins/withIosSceneDelegate",
+      "./plugins/withSentryIosNativeInit"
     ],
     "experiments": {
       "typedRoutes": true
