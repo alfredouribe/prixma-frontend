@@ -1,25 +1,60 @@
 {
   "cli": {
-    "version": ">= 20.4.0",
+    "version": ">= 16.28.0",
     "appVersionSource": "remote"
   },
   "build": {
     "development": {
+      "environment": "development",
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "store",
+      "autoIncrement": true,
+      "ios": {
+        "image": "latest"
+      }
     },
     "preview": {
-      "distribution": "internal"
+      "channel": "preview",
+      "environment": "preview",
+      "distribution": "store",
+      "autoIncrement": true,
+      "ios": {
+        "image": "latest"
+      }
     },
     "production": {
-      "autoIncrement": true
+      "channel": "production",
+      "environment": "production",
+      "distribution": "store",
+      "autoIncrement": true,
+      "ios": {
+        "image": "latest"
+      }
     }
   },
   "submit": {
-    "production": {},
-    "internal": {
+    "development": {
       "android": {
         "track": "internal"
+      },
+      "ios": {
+        "ascAppId": "6836144987"
+      }
+    },
+    "preview": {
+      "android": {
+        "track": "alpha"
+      },
+      "ios": {
+        "ascAppId": "6836144987"
+      }
+    },
+    "production": {
+      "android": {
+        "track": "beta"
+      },
+      "ios": {
+        "ascAppId": "6836144987"
       }
     }
   }
