@@ -17,6 +17,8 @@ jobs:
     name: Submit iOS Prod
     type: submit
     needs: [ build_ios ]
+    env:
+      EXPO_DEBUG: "1"
     params:
       platform: ios
       profile: production
