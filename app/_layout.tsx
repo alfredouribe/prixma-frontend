@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { Text, View } from 'react-native';
 import { useFonts } from 'expo-font';
+import Constants from 'expo-constants';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -9,6 +11,27 @@ import { useAuthStore } from '../src/stores/authStore';
 import { authService } from '../src/features/auth/services/authService';
 import { usePushNotificationRouter } from '../src/features/notifications/hooks/usePushNotificationRouter';
 import { useConfigurePurchases } from '../src/features/subscriptions/hooks/useConfigurePurchases';
+
+// Diagnóstico temporal (2026-12-03) — mientras se depura el crash/hang de
+// arranque en iOS (ver features/*/plan.md → "Scene lifecycle crash"):
+// muestra versión + build nativo reales en pantalla para confirmar a ojo
+// si el bundle de JS llegó a correr (si esto se ve, el problema ya no es
+// nativo/pre-JS) y qué build exacto se está probando, sin depender de
+// recordar el número de build de TestFlight. `Constants.nativeAppVersion`/
+// `nativeBuildVersion` están deprecados a favor de `expo-application`, pero
+// siguen funcionando en SDK 54 — no se instaló un paquete nuevo solo para
+// esto. Quitar una vez cerrado el bug.
+function VersionDebugLabel() {
+  const appVersion = Constants.nativeAppVersion ?? Constants.expoConfig?.version ?? '?';
+  const buildVersion = Constants.nativeBuildVersion ?? '?';
+  return (
+    <View style={{ position: 'absolute', bottom: 24, left: 0, right: 0, alignItems: 'center' }}>
+      <Text style={{ color: 'rgba(255,255,255,0.35)', fontSize: 12 }}>
+        v{appVersion} ({buildVersion})
+      </Text>
+    </View>
+  );
+}
 
 SplashScreen.preventAutoHideAsync();
 
@@ -61,10 +84,16 @@ function RootLayout() {
   }, []);
 
   useEffect(() => {
-    if (fontsLoaded && authReady) {
+    // Antes esperaba también `authReady` — con el diagnóstico temporal de
+    // arriba, el splash nativo se oculta en cuanto las fuentes cargan para
+    // poder ver el `VersionDebugLabel` mientras `authReady` sigue
+    // resolviendo (o se queda colgado). Revertir a `fontsLoaded &&
+    // authReady` una vez cerrado el bug de arranque, si se prefiere ese
+    // comportamiento sobre la pantalla de carga explícita de abajo.
+    if (fontsLoaded) {
       SplashScreen.hideAsync();
     }
-  }, [fontsLoaded, authReady]);
+  }, [fontsLoaded]);
 
   // Deep link de push (tap en background / cold start) + supresión del
   // banner nativo en foreground. `enabled` se queda en `false` hasta que
@@ -72,7 +101,15 @@ function RootLayout() {
   // <Stack> exista — ver usePushNotificationRouter.ts.
   usePushNotificationRouter(fontsLoaded && authReady);
 
-  if (!fontsLoaded || !authReady) return null;
+  if (!fontsLoaded) return null;
+
+  if (!authReady) {
+    return (
+      <View style={{ flex: 1, backgroundColor: '#0d0d14' }}>
+        <VersionDebugLabel />
+      </View>
+    );
+  }
 
   return (
     // SafeAreaProvider agregado 2026-08-02 — antes no existía en ningún
